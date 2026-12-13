@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calculator-card" aria-label="Web Calculator">
+      <header class="calc-header">
+        <div class="mode-switch" role="tablist" aria-label="Calculator mode">
+          <button
+            type="button"
+            class="mode-btn is-active"
+            data-mode="standard"
+            role="tab"
+            aria-selected="true"
+          >
+            Standard
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            data-mode="scientific"
+            role="tab"
+            aria-selected="false"
+          >
+            Scientific
+          </button>
+        </div>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="angle-toggle"
+            class="pill-btn hidden"
+            title="Toggle Degrees / Radians"
+            aria-label="Angle unit: Degrees"
+          >
+            DEG
+          </button>
+          <button
+            type="button"
+            id="history-toggle"
+            class="icon-btn"
+            title="Toggle History (H)"
+            aria-label="Toggle calculation history"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="theme-toggle"
+            class="icon-btn"
+            title="Toggle Light/Dark Theme"
+            aria-label="Toggle color theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="display-panel" aria-live="polite">
+        <div class="display-meta">
+          <span id="memory-badge" class="memory-badge hidden" title="Value stored in memory">M</span>
+          <div id="expression-display" class="expression-display"></div>
+        </div>
+        <div id="result-display" class="result-display" role="textbox" aria-readonly="true">0</div>
+      </div>
+
+      <div class="memory-row" aria-label="Memory controls">
+        <button type="button" class="mem-btn" data-action="mc" title="Memory Clear">MC</button>
+        <button type="button" class="mem-btn" data-action="mr" title="Memory Recall">MR</button>
+        <button type="button" class="mem-btn" data-action="m-plus" title="Memory Add">M+</button>
+        <button type="button" class="mem-btn" data-action="m-minus" title="Memory Subtract">M−</button>
+        <button type="button" class="mem-btn" data-action="copy" title="Copy Result">Copy</button>
+      </div>
+
+      <div id="scientific-keys" class="scientific-grid hidden" aria-label="Scientific functions">
+        <button type="button" class="key key-sci" data-func="sin">sin</button>
+        <button type="button" class="key key-sci" data-func="cos">cos</button>
+        <button type="button" class="key key-sci" data-func="tan">tan</button>
+        <button type="button" class="key key-sci" data-func="log">log</button>
+        <button type="button" class="key key-sci" data-func="ln">ln</button>
+
+        <button type="button" class="key key-sci" data-token="(">(</button>
+        <button type="button" class="key key-sci" data-token=")">)</button>
+        <button type="button" class="key key-sci" data-func="sqrt">√x</button>
+        <button type="button" class="key key-sci" data-action="square">x²</button>
+        <button type="button" class="key key-sci" data-op="^">xʸ</button>
+
+        <button type="button" class="key key-sci" data-const="pi">π</button>
+        <button type="button" class="key key-sci" data-const="e">e</button>
+        <button type="button" class="key key-sci" data-action="fact">n!</button>
+        <button type="button" class="key key-sci" data-action="inv">1/x</button>
+        <button type="button" class="key key-sci" data-func="abs">|x|</button>
+      </div>
+
+      <div class="keypad-grid" aria-label="Standard calculator keypad">
+        <button type="button" class="key key-util" data-action="clear" title="All Clear (Esc)">AC</button>
+        <button type="button" class="key key-util" data-action="backspace" title="Backspace">⌫</button>
+        <button type="button" class="key key-util" data-action="percent" title="Percent (%)">%</button>
+        <button type="button" class="key key-op" data-op="/" title="Divide (/)">÷</button>
+
+        <button type="button" class="key key-num" data-digit="7">7</button>
+        <button type="button" class="key key-num" data-digit="8">8</button>
+        <button type="button" class="key key-num" data-digit="9">9</button>
+        <button type="button" class="key key-op" data-op="*" title="Multiply (*)">×</button>
+
+        <button type="button" class="key key-num" data-digit="4">4</button>
+        <button type="button" class="key key-num" data-digit="5">5</button>
+        <button type="button" class="key key-num" data-digit="6">6</button>
+        <button type="button" class="key key-op" data-op="-" title="Subtract (-)">−</button>
+
+        <button type="button" class="key key-num" data-digit="1">1</button>
+        <button type="button" class="key key-num" data-digit="2">2</button>
+        <button type="button" class="key key-num" data-digit="3">3</button>
+        <button type="button" class="key key-op" data-op="+" title="Add (+)">+</button>
+
+        <button type="button" class="key key-num" data-action="negate" title="Toggle Sign">±</button>
+        <button type="button" class="key key-num" data-digit="0">0</button>
+        <button type="button" class="key key-num" data-action="decimal">.</button>
+        <button type="button" class="key key-equals" data-action="equals" title="Equals (Enter)">=</button>
+      </div>
+    </section>
+
+    <aside id="history-panel" class="history-panel hidden" aria-label="Calculation History">
+      <div class="history-header">
+        <h2>History</h2>
+        <button type="button" id="clear-history" class="text-btn">Clear</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+      <p id="history-empty" class="history-empty">No calculations yet.</p>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
