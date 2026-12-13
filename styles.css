@@ -107,12 +107,14 @@
 html,
 body {
   margin: 0;
+  width: 100%;
   min-height: 100%;
   min-height: 100dvh;
   font-family: var(--font-sans);
   background: var(--bg-page);
   background-attachment: fixed;
   color: var(--text-primary);
+  overflow-x: hidden;
 }
 
 body {
@@ -125,7 +127,6 @@ body {
     max(16px, env(safe-area-inset-right))
     max(16px, env(safe-area-inset-bottom))
     max(16px, env(safe-area-inset-left));
-  overflow-x: hidden;
 }
 
 body::before,
@@ -139,16 +140,16 @@ body::after {
 }
 
 body::before {
-  width: 420px;
-  height: 420px;
+  width: clamp(240px, 50vw, 420px);
+  height: clamp(240px, 50vw, 420px);
   top: -90px;
   left: max(-80px, calc(50% - 440px));
   background: var(--orb-1);
 }
 
 body::after {
-  width: 460px;
-  height: 460px;
+  width: clamp(260px, 55vw, 460px);
+  height: clamp(260px, 55vw, 460px);
   bottom: -110px;
   right: max(-90px, calc(50% - 460px));
   background: var(--orb-2);
@@ -625,35 +626,41 @@ body::after {
 }
 
 /* Compact desktop / short laptop screens */
-@media (max-height: 780px) and (min-width: 601px) {
+@media (max-height: 820px) and (min-width: 601px) {
   body {
-    padding: 12px;
+    padding: 10px;
   }
 
   .calculator-card {
-    padding: 16px;
-    gap: 10px;
+    padding: 14px;
+    gap: 9px;
   }
 
   .display-panel {
-    min-height: 94px;
-    padding: 12px 16px;
+    min-height: 82px;
+    padding: 10px 14px;
   }
 
   .key {
-    height: clamp(44px, 6.6dvh, 54px);
+    height: clamp(38px, 6.4dvh, 54px);
   }
 
   .key-sci {
-    height: clamp(36px, 5dvh, 42px);
+    height: clamp(30px, 4.9dvh, 42px);
+  }
+
+  .history-panel {
+    padding: 14px;
+    max-height: calc(100dvh - 20px);
   }
 }
 
-/* Tablet & stacked layout */
-@media (max-width: 740px) {
+/* Tablet & stacked layout (prevents Scientific + History horizontal overflow) */
+@media (max-width: 790px) {
   .app-shell {
     flex-direction: column;
     align-items: center;
+    max-width: 460px;
   }
 
   .history-panel {
@@ -665,6 +672,13 @@ body::after {
 
 /* Phone exact-fit layout */
 @media (max-width: 600px) {
+  html,
+  body {
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
   body {
     padding:
       max(8px, env(safe-area-inset-top))
@@ -675,23 +689,23 @@ body::after {
   }
 
   .app-shell {
-    max-width: 100%;
-    gap: 10px;
+    max-width: 480px;
+    height: 100%;
+    margin: 0 auto;
+    gap: 0;
   }
 
   .calculator-card,
   .calculator-card.is-scientific {
     max-width: 100%;
+    height: 100%;
     border-radius: 22px;
     padding: 14px;
     gap: 10px;
   }
 
-  .app-shell:has(.history-panel.hidden) .calculator-card {
-    min-height: calc(100dvh - max(8px, env(safe-area-inset-top)) - max(8px, env(safe-area-inset-bottom)));
-  }
-
   .calc-header {
+    flex: 0 0 auto;
     gap: 6px;
   }
 
@@ -721,17 +735,17 @@ body::after {
 
   .display-panel {
     flex: 1 1 auto;
-    min-height: 86px;
-    max-height: 210px;
+    min-height: 78px;
     padding: 12px 14px;
     border-radius: 16px;
   }
 
   .result-display {
-    font-size: clamp(1.75rem, 8.2vw, 2.5rem);
+    font-size: clamp(1.85rem, 8.6vw, 2.75rem);
   }
 
   .memory-row {
+    flex: 0 0 auto;
     gap: 6px;
   }
 
@@ -741,36 +755,54 @@ body::after {
   }
 
   .scientific-grid {
+    flex: 0 0 auto;
     gap: 6px;
   }
 
   .keypad-grid {
+    flex: 0 0 auto;
     gap: 8px;
   }
 
   .key {
     height: clamp(46px, 7.6dvh, 64px);
-    border-radius: 13px;
-    font-size: 1.12rem;
+    border-radius: 14px;
+    font-size: 1.15rem;
   }
 
   .calculator-card.is-scientific .key {
-    height: clamp(42px, 6.5dvh, 56px);
+    height: clamp(40px, 6.2dvh, 54px);
   }
 
-  .key-sci {
+  .key-sci,
+  .calculator-card.is-scientific .key-sci {
     height: clamp(34px, 5dvh, 44px);
     font-size: 0.86rem;
   }
 
-  .calculator-card.is-scientific .key-sci {
-    height: clamp(34px, 5dvh, 44px);
+  /* History opens cleanly inside the card area below the header */
+  .history-panel {
+    position: absolute;
+    top: 58px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    z-index: 20;
+    border-radius: 18px;
+    padding: 14px;
+    backdrop-filter: blur(32px) saturate(170%);
+    -webkit-backdrop-filter: blur(32px) saturate(170%);
   }
 
-  .history-panel {
-    max-width: 100%;
-    border-radius: 22px;
-    padding: 14px;
+  :root[data-theme="dark"] .history-panel {
+    background: rgba(10, 15, 30, 0.92);
+  }
+
+  :root[data-theme="light"] .history-panel {
+    background: rgba(248, 250, 252, 0.94);
   }
 }
 
@@ -811,5 +843,31 @@ body::after {
 
   .key-sci {
     font-size: 0.78rem;
+  }
+
+  .history-panel {
+    top: 52px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+}
+
+/* Landscape phone / very short viewports */
+@media (max-height: 540px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .app-shell {
+    height: auto;
+  }
+
+  .calculator-card,
+  .calculator-card.is-scientific {
+    height: auto;
   }
 }
