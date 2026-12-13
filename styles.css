@@ -167,12 +167,12 @@ body::after {
   justify-content: center;
   gap: 18px;
   width: 100%;
-  max-width: 780px;
+  max-width: 820px;
 }
 
 .calculator-card {
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
   min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--border-card);
@@ -190,7 +190,7 @@ body::after {
 }
 
 .calculator-card.is-scientific {
-  max-width: 440px;
+  max-width: 460px;
 }
 
 .calc-header {
@@ -528,7 +528,7 @@ body::after {
 
 /* History Panel */
 .history-panel {
-  width: 280px;
+  width: 300px;
   background: var(--bg-card);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-card);
@@ -625,47 +625,71 @@ body::after {
   font-size: 0.9rem;
 }
 
-/* Compact desktop / short laptop screens */
-@media (max-height: 820px) and (min-width: 601px) {
+/* Laptop screens: keep Standard mode full-size, only gently scale Scientific mode */
+@media (max-height: 780px) and (min-width: 601px) {
   body {
-    padding: 10px;
+    padding: 12px;
   }
 
+  .calculator-card.is-scientific {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .calculator-card.is-scientific .display-panel {
+    min-height: 92px;
+    padding: 12px 16px;
+  }
+
+  .calculator-card.is-scientific .key {
+    height: clamp(44px, 6.6dvh, 52px);
+  }
+
+  .calculator-card.is-scientific .key-sci {
+    height: clamp(36px, 5.1dvh, 42px);
+  }
+
+  .history-panel {
+    max-height: calc(100dvh - 24px);
+  }
+}
+
+/* Very short desktop browser windows */
+@media (max-height: 620px) and (min-width: 601px) {
   .calculator-card {
     padding: 14px;
     gap: 9px;
   }
 
   .display-panel {
-    min-height: 82px;
+    min-height: 84px;
     padding: 10px 14px;
   }
 
   .key {
-    height: clamp(38px, 6.4dvh, 54px);
+    height: clamp(40px, 7.2dvh, 50px);
   }
 
-  .key-sci {
-    height: clamp(30px, 4.9dvh, 42px);
+  .calculator-card.is-scientific .key {
+    height: clamp(38px, 6.2dvh, 46px);
   }
 
-  .history-panel {
-    padding: 14px;
-    max-height: calc(100dvh - 20px);
+  .calculator-card.is-scientific .key-sci {
+    height: clamp(32px, 5dvh, 38px);
   }
 }
 
 /* Tablet & stacked layout (prevents Scientific + History horizontal overflow) */
-@media (max-width: 790px) {
+@media (max-width: 820px) {
   .app-shell {
     flex-direction: column;
     align-items: center;
-    max-width: 460px;
+    max-width: 480px;
   }
 
   .history-panel {
     width: 100%;
-    max-width: 440px;
+    max-width: 460px;
     max-height: 240px;
   }
 }
